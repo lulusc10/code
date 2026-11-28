@@ -10,15 +10,12 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      user-select: none;
-      -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at center, #1b3b2b 0%, #0a1811 100%);
+      font-family: Arial, sans-serif;
+      background-color: #0a1811;
       color: #fce8a6;
       min-height: 100vh;
       display: flex;
@@ -27,46 +24,32 @@
       padding: 15px;
     }
 
-    #snow-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
     .container {
-      position: relative;
-      z-index: 2;
       width: 100%;
-      max-width: 420px;
-      background: rgba(15, 35, 25, 0.95);
+      max-width: 380px;
+      background: #132a1e;
       border: 2px solid #d4af37;
       border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(212, 175, 55, 0.3);
       padding: 20px 15px;
       text-align: center;
     }
 
     .header-icon {
-      font-size: 2.2rem;
+      font-size: 2rem;
       margin-bottom: 10px;
     }
 
     .riddle-card {
-      background: rgba(250, 243, 224, 0.95);
+      background: #faf3e0;
       color: #2b1810;
       border: 2px solid #b8860b;
       border-radius: 12px;
       padding: 15px 10px;
       margin-bottom: 20px;
-      box-shadow: inset 0 0 8px rgba(0,0,0,0.1);
     }
 
     .riddle-text {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       line-height: 1.5;
       font-style: italic;
       white-space: pre-line;
@@ -85,7 +68,7 @@
       height: 55px;
       border: 2px solid #d4af37;
       border-radius: 8px;
-      background: rgba(0, 0, 0, 0.5);
+      background: #000;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -96,7 +79,7 @@
 
     .slot.filled {
       border-color: #ff4d4d;
-      background: rgba(184, 15, 10, 0.6);
+      background: #730d0d;
     }
 
     .keypad {
@@ -109,28 +92,159 @@
     }
 
     .btn {
-      background: linear-gradient(145deg, #a61c1c, #730d0d);
-      color: #fff;
-      border: 1px solid #d4af37;
+      background: #a61c1c;
+      color: #ffffff;
+      border: 2px solid #d4af37;
       border-radius: 10px;
-      padding: 14px 0;
-      font-size: 1.4rem;
+      height: 55px;
+      font-size: 1.5rem;
       font-weight: bold;
       cursor: pointer;
-      display: flex;
-      justify-content: center;
-      align-items: center;
     }
 
     .btn:active {
       background: #730d0d;
-      transform: scale(0.95);
     }
 
     .btn-action {
-      background: linear-gradient(145deg, #2d5a3f, #183323);
+      background: #2d5a3f;
       font-size: 1.1rem;
     }
 
     @keyframes shake {
-      0%, 100% { transform
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    .success-screen {
+      display: none;
+    }
+
+    .success-screen.active {
+      display: block;
+    }
+
+    .success-title {
+      font-size: 1.8rem;
+      color: #ffd700;
+      margin-bottom: 15px;
+    }
+
+    .success-msg {
+      font-size: 1.1rem;
+      color: #ffffff;
+      line-height: 1.6;
+      background: rgba(255,255,255,0.1);
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px dashed #d4af37;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- ÉCRAN DE VERROUILLAGE -->
+    <div id="lock-screen">
+      <div class="header-icon">🎄✨🎁</div>
+      
+      <div class="riddle-card">
+        <div class="riddle-text">Un jour de printemps costumé, tu as admiré ma démarche chaloupée
+Au milieu des singes et des arbres centenaires, on a été époustouflé 
+Un rapide rendez vous et nous voilà liés 
+Il nous a fallu un peu de temps mais on l'a bien célébré
+
+4 dates se cachent dans ce texte, additionne les toutes ça pourrait te servir</div>
+      </div>
+
+      <div class="slots-container" id="slots">
+        <div class="slot"></div>
+        <div class="slot"></div>
+        <div class="slot"></div>
+        <div class="slot"></div>
+      </div>
+
+      <div class="keypad">
+        <button type="button" class="btn" onclick="pressNum('1')">1</button>
+        <button type="button" class="btn" onclick="pressNum('2')">2</button>
+        <button type="button" class="btn" onclick="pressNum('3')">3</button>
+        <button type="button" class="btn" onclick="pressNum('4')">4</button>
+        <button type="button" class="btn" onclick="pressNum('5')">5</button>
+        <button type="button" class="btn" onclick="pressNum('6')">6</button>
+        <button type="button" class="btn" onclick="pressNum('7')">7</button>
+        <button type="button" class="btn" onclick="pressNum('8')">8</button>
+        <button type="button" class="btn" onclick="pressNum('9')">9</button>
+        <button type="button" class="btn btn-action" onclick="clearCode()">C</button>
+        <button type="button" class="btn" onclick="pressNum('0')">0</button>
+        <button type="button" class="btn btn-action" onclick="deleteLast()">⌫</button>
+      </div>
+    </div>
+
+    <!-- ÉCRAN DE SUCCÈS -->
+    <div id="success-screen" class="success-screen">
+      <div class="header-icon">🎉🎅❄️</div>
+      <div class="success-title">Bravo !</div>
+      <div class="success-msg">
+        Tu as trouvé le bon code ! Tu peux maintenant ouvrir ton cadeau ! 🎁✨
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var SECRET_CODE = "8193";
+    var currentInput = "";
+
+    function updateDisplay() {
+      var slots = document.querySelectorAll('.slot');
+      for (var i = 0; i < slots.length; i++) {
+        if (i < currentInput.length) {
+          slots[i].textContent = "•";
+          slots[i].classList.add('filled');
+        } else {
+          slots[i].textContent = "";
+          slots[i].classList.remove('filled');
+        }
+      }
+    }
+
+    function pressNum(num) {
+      if (currentInput.length < 4) {
+        currentInput += num;
+        updateDisplay();
+        if (currentInput.length === 4) {
+          setTimeout(checkCode, 200);
+        }
+      }
+    }
+
+    function deleteLast() {
+      if (currentInput.length > 0) {
+        currentInput = currentInput.slice(0, -1);
+        updateDisplay();
+      }
+    }
+
+    function clearCode() {
+      currentInput = "";
+      updateDisplay();
+    }
+
+    function checkCode() {
+      if (currentInput === SECRET_CODE) {
+        document.getElementById('lock-screen').style.display = 'none';
+        document.getElementById('success-screen').classList.add('active');
+        if (typeof confetti === 'function') {
+          confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+        }
+      } else {
+        var slotsContainer = document.getElementById('slots');
+        slotsContainer.classList.add('shake');
+        setTimeout(function() {
+          slotsContainer.classList.remove('shake');
+          clearCode();
+        }, 400);
