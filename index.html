@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Énigme de Noël</title>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -64,17 +63,17 @@
     }
 
     .slot {
-      width: 45px;
-      height: 55px;
+      width: 48px;
+      height: 56px;
       border: 2px solid #d4af37;
       border-radius: 8px;
-      background: #000;
+      background: #050d09;
       display: flex;
       justify-content: center;
       align-items: center;
       font-size: 1.8rem;
       font-weight: bold;
-      color: #fff;
+      color: #ffffff;
     }
 
     .slot.filled {
@@ -152,7 +151,7 @@
     <!-- ÉCRAN DE VERROUILLAGE -->
     <div id="lock-screen">
       <div class="header-icon">🎄✨🎁</div>
-      
+
       <div class="riddle-card">
         <div class="riddle-text">Un jour de printemps costumé, tu as admiré ma démarche chaloupée
 Au milieu des singes et des arbres centenaires, on a été époustouflé 
@@ -163,10 +162,10 @@ Il nous a fallu un peu de temps mais on l'a bien célébré
       </div>
 
       <div class="slots-container" id="slots">
-        <div class="slot"></div>
-        <div class="slot"></div>
-        <div class="slot"></div>
-        <div class="slot"></div>
+        <div class="slot" id="c1"></div>
+        <div class="slot" id="c2"></div>
+        <div class="slot" id="c3"></div>
+        <div class="slot" id="c4"></div>
       </div>
 
       <div class="keypad">
@@ -200,24 +199,26 @@ Il nous a fallu un peu de temps mais on l'a bien célébré
     var currentInput = "";
 
     function updateDisplay() {
-      var slots = document.querySelectorAll('.slot');
-      for (var i = 0; i < slots.length; i++) {
+      var ids = ["c1", "c2", "c3", "c4"];
+      for (var i = 0; i < 4; i++) {
+        var el = document.getElementById(ids[i]);
+        if (!el) continue;
         if (i < currentInput.length) {
-          slots[i].textContent = "•";
-          slots[i].classList.add('filled');
+          el.textContent = "•";
+          el.className = "slot filled";
         } else {
-          slots[i].textContent = "";
-          slots[i].classList.remove('filled');
+          el.textContent = "";
+          el.className = "slot";
         }
       }
     }
 
     function pressNum(num) {
       if (currentInput.length < 4) {
-        currentInput += num;
+        currentInput = currentInput + String(num);
         updateDisplay();
         if (currentInput.length === 4) {
-          setTimeout(checkCode, 200);
+          setTimeout(checkCode, 250);
         }
       }
     }
@@ -236,15 +237,23 @@ Il nous a fallu un peu de temps mais on l'a bien célébré
 
     function checkCode() {
       if (currentInput === SECRET_CODE) {
-        document.getElementById('lock-screen').style.display = 'none';
-        document.getElementById('success-screen').classList.add('active');
-        if (typeof confetti === 'function') {
-          confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
-        }
+        var lockEl = document.getElementById("lock-screen");
+        var successEl = document.getElementById("success-screen");
+        if (lockEl) lockEl.style.display = "none";
+        if (successEl) successEl.className = "success-screen active";
       } else {
-        var slotsContainer = document.getElementById('slots');
-        slotsContainer.classList.add('shake');
-        setTimeout(function() {
-          slotsContainer.classList.remove('shake');
+        var slotsEl = document.getElementById("slots");
+        if (slotsEl) {
+          slotsEl.className = "slots-container shake";
+          setTimeout(function() {
+            slotsEl.className = "slots-container";
+            clearCode();
+          }, 400);
+        } else {
           clearCode();
-        }, 400);
+        }
+      }
+    }
+  </script>
+</body>
+</html>
