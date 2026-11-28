@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Énigme de Noël</title>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <style>
@@ -13,36 +13,32 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+    }
+
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: #0a1811;
       color: #fce8a6;
-      min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 15px;
-    }
-
-    #snow-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
+      position: relative;
     }
 
     .container {
       position: relative;
-      z-index: 2;
+      z-index: 10;
       width: 100%;
-      max-width: 400px;
-      background: rgba(15, 35, 25, 0.95);
+      max-width: 380px;
+      background: #132a1e;
       border: 2px solid #d4af37;
       border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(212, 175, 55, 0.3);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.9);
       padding: 20px 15px;
       text-align: center;
     }
@@ -53,18 +49,17 @@
     }
 
     .riddle-card {
-      background: rgba(250, 243, 224, 0.95);
+      background: #faf3e0;
       color: #2b1810;
       border: 2px solid #b8860b;
       border-radius: 12px;
-      padding: 15px 10px;
-      margin-bottom: 20px;
-      box-shadow: inset 0 0 8px rgba(0,0,0,0.1);
+      padding: 14px 10px;
+      margin-bottom: 18px;
     }
 
     .riddle-text {
-      font-size: 0.9rem;
-      line-height: 1.5;
+      font-size: 0.88rem;
+      line-height: 1.45;
       font-style: italic;
       white-space: pre-line;
       text-align: center;
@@ -74,15 +69,15 @@
       display: flex;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .slot {
-      width: 45px;
-      height: 55px;
+      width: 42px;
+      height: 50px;
       border: 2px solid #d4af37;
       border-radius: 8px;
-      background: rgba(0, 0, 0, 0.5);
+      background: #050d09;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -92,3 +87,54 @@
     }
 
     .slot.filled {
+      border-color: #ff4d4d;
+      background: #730d0d;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 290px;
+      margin: 0 auto;
+    }
+
+    .btn {
+      background: #a61c1c;
+      color: #ffffff;
+      border: 2px solid #d4af37;
+      border-radius: 10px;
+      height: 52px;
+      font-size: 1.4rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn:active {
+      background: #730d0d;
+    }
+
+    .btn-action {
+      background: #2d5a3f;
+      font-size: 1.1rem;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    .success-screen {
+      display: none;
+    }
+
+    .success-screen.
